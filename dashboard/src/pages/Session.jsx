@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
 import { QRCodeSVG } from 'qrcode.react';
 import { API_URL, api, errorMessage, storage } from '../api.js';
-
+import ManualCheckIn from '../components/ManualCheckIn.jsx';
 const ROTATE_SECONDS = 28;
 const RING = 2 * Math.PI * 54;
 
@@ -190,6 +190,7 @@ export default function Session() {
               <div className="counter" data-testid="counter"><strong>{live.checkedIn}</strong> / {live.enrolled}</div>
             </div>
             <div className="bar"><div style={{ width: `${live.enrolled ? (live.checkedIn / live.enrolled) * 100 : 0}%` }} /></div>
+            {active && <ManualCheckIn sessionId={session.id} onDone={() => loadLive(session.id)} />}
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Time</th><th>Student</th><th>ID</th><th>Status</th></tr></thead>
