@@ -118,6 +118,7 @@ builder.Services.AddScoped<AttendanceService>();
 builder.Services.AddScoped<SessionService>();
 builder.Services.AddScoped<StudentService>();
 builder.Services.AddScoped<AnalyticsService>();
+builder.Services.AddScoped<ManualCheckInService>();
 builder.Services.AddScoped<AbsenceAlertEngine>();
 builder.Services.AddSingleton<ILiveNotifier, SignalRLiveNotifier>();
 builder.Services.AddHttpClient<IPushSender, PushSender>();
